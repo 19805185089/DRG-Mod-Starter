@@ -1,0 +1,26 @@
+diff --git a/KismetScript.Decompiler/KismetDecompiler.Expressions.cs b/KismetScript.Decompiler/KismetDecompiler.Expressions.cs
+index be1a931..998a92b 100644
+--- a/KismetScript.Decompiler/KismetDecompiler.Expressions.cs
++++ b/KismetScript.Decompiler/KismetDecompiler.Expressions.cs
+@@ -511,6 +511,9 @@ namespace KismetScript.Decompiler
+                 case EX_StringConst expr:
+                     return $"{FormatString(expr.Value)}";
+                 case EX_UnicodeStringConst expr:
++                    // Bare ASCII literals compile to EX_StringConst, losing the original opcode.
++                    if (expr.Value.All(ch => ch <= 127))
++                        return $"UnicodeStringConst({FormatString(expr.Value)})";
+                     return $"{FormatString(expr.Value)}";
+                 case EX_TextConst expr:
+                     {
+diff --git a/UAssetStudio.Cli/CMD/DecompileCommand.cs b/UAssetStudio.Cli/CMD/DecompileCommand.cs
+index 3b619a2..192eb70 100644
+--- a/UAssetStudio.Cli/CMD/DecompileCommand.cs
++++ b/UAssetStudio.Cli/CMD/DecompileCommand.cs
+@@ -40,6 +40,7 @@ namespace UAssetStudio.Cli.CMD
+                         CliOutput.RequireFile(assetPath, "Asset file");
+                         var asset = CliHelpers.LoadAsset(ver, mapPath, assetPath);
+                         var dir = outdir ?? Path.GetDirectoryName(assetPath) ?? ".";
++                        if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
+                         var kmsPath = Path.Join(dir, Path.ChangeExtension(Path.GetFileName(assetPath), ".kms"));
+                         CliHelpers.DecompileToKms(asset, kmsPath);
+                         result.AddOutput(kmsPath);

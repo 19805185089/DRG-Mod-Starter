@@ -1,0 +1,8 @@
+{
+  "id": "LocalClock",
+  "name": "Local Clock",
+  "author": "Example",
+  "version": "1.0.0",
+  "ui": true,
+  "pageTitle": "Clock settings"
+}
