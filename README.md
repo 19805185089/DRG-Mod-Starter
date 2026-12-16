@@ -1,4 +1,4 @@
-# DRG Mod Template
+# DRG Mod Starter
 
 给《深岩银河》做 MintCat JavaScript Mod 的脚手架。改 [mod.json](mod.json) 定义模组身份，在 [src/mod.js](src/mod.js) 里写功能，运行 `python3 build.py` 生成 MintCat ZIP。
 

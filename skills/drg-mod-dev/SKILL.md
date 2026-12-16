@@ -9,7 +9,7 @@ description: 为《深岩银河》DRG 创建、修改或排查 MintCat / UE4SSL 
 
 先分清用户要分析现有资产、修改已有 Mod，还是新建独立项目。优先检查用户给定目录中的 mod.json、src/mod.js、runtime/ 和 build.py。保留已有 ID、素材及部署约定。只做评估时给出证据和限制。
 
-本 Skill 随 DRG-Mod-Template 分发。解析当前 SKILL.md 的真实路径，其上三级目录是模板根目录。使用模板根下的 new.py 创建新工程，切勿把示例 Mod 直接改成用户项目。若只有 Skill 副本，找包含 new.py、build.py 和 bridge/ 的模板仓库。只分析蓝图时无需新建项目。
+本 Skill 随 DRG-Mod-Starter 分发。解析当前 SKILL.md 的真实路径，其上三级目录是模板根目录。使用模板根下的 new.py 创建新工程，切勿把示例 Mod 直接改成用户项目。若只有 Skill 副本，找包含 new.py、build.py 和 bridge/ 的模板仓库。只分析蓝图时无需新建项目。
 
 ## 创建和修改
 
