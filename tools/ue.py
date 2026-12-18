@@ -26,6 +26,16 @@ def find_tool(name: str) -> str:
     raise FileNotFoundError(f"找不到 {name}。请配置 DRG_TOOLS、项目 .bin 或 PATH，见 docs/toolchain.md")
 
 
+def run_tool(work, *args):
+    """Keep Studio scratch files local and repak's write order deterministic."""
+    env = dict(os.environ, RAYON_NUM_THREADS="1") if args[1] == "pack" else None
+    result = subprocess.run(args, cwd=work, capture_output=True, env=env)
+    if result.returncode:
+        detail = ((result.stdout or b"") + (result.stderr or b"")).decode(errors="replace").strip()
+        raise RuntimeError(f"{Path(args[0]).name} {args[1]} 失败 ({result.returncode}) {detail}")
+    return (result.stdout or b"").decode(errors="replace")
+
+
 def doctor():
     errors = []
     for name in ("repak", STUDIO):
@@ -84,10 +94,7 @@ def run_job(args):
     with tempfile.TemporaryDirectory(dir=target.parent) as stage:
         result = Path(stage) / ("result.pak" if args.command == "pack" else "result")
         for cmd in commands_for(args, result):
-            completed = subprocess.run(cmd, cwd=stage, stdout=subprocess.PIPE)
-            if completed.returncode:
-                detail = completed.stdout.decode(errors="replace").strip()
-                raise RuntimeError(f"{Path(cmd[0]).name} {cmd[1]} 失败 ({completed.returncode}) {detail}")
+            run_tool(stage, *cmd)
         result.rename(target)
     print(target)
 

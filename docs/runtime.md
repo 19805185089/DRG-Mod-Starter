@@ -1,6 +1,8 @@
-# 编写一个 Mod
+# UE4SS JavaScript 模式
 
-在项目根目录运行 `python3 build.py`，得到 `dist/<id>-<version>.zip`。把整个 ZIP 导入 MintCat 并启用 UE4SS。开发工具的配置见 [toolchain.md](toolchain.md)。
+从 Starter 运行 `python3 new.py ../RigClock --js --author "Your name"` 创建时钟示例。只需要脚本时换成 `--script-only`，示例会在本地玩家就绪时写一行日志。两种模式都在 `src/mod.js` 写逻辑。
+
+在新项目根目录运行 `python3 build.py`，得到 `dist/<id>-<version>.zip`。把整个 ZIP 导入 MintCat 并启用 UE4SS。开发工具的配置见 [toolchain.md](toolchain.md)。
 
 ## 配置
 

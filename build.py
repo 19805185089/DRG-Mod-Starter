@@ -1,4 +1,4 @@
-"""Package one DRG JavaScript mod from a small, explicit set of inputs."""
+"""Build one MintCat ZIP. Only replace the previous package after validation."""
 
 import hashlib
 import json
@@ -7,89 +7,78 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-from tools.bridge import build_bridge
-from tools.ue import find_tool
+from tools.ue import STUDIO, find_tool
 
 ROOT = Path(__file__).resolve().parent
-RUNTIME = ("app.js", "unreal.js", "settings.js")
-UI = ("menu.js", "hud.js")
 
 
 def validate(manifest: dict) -> None:
-    if not isinstance(manifest, dict) or not isinstance(manifest.get("ui"), bool):
-        raise ValueError("mod.json 需要布尔值 ui")
-    keys = ("id", "name", "author", "version") + (("pageTitle",) if manifest["ui"] else ())
+    if not isinstance(manifest, dict):
+        raise ValueError("mod.json 应为对象")
+    kind = manifest.get("type", "js")  # Older JS manifests only have ui.
+    if kind not in ("blueprint", "js"):
+        raise ValueError("type 应为 blueprint 或 js")
+    keys = ("id", "version")
+    if kind == "js":
+        if not isinstance(manifest.get("ui"), bool):
+            raise ValueError("JS 模式需要布尔值 ui")
+        keys += ("name", "author") + (("pageTitle",) if manifest["ui"] else ())
     for key in keys:
         value = manifest.get(key)
         if not isinstance(value, str) or not value.strip() or not value.isprintable():
             raise ValueError(f"请检查 mod.json 的 {key}")
-    mod_id = manifest["id"]
-    if not re.fullmatch(r"[A-Z][A-Za-z0-9]{0,63}", mod_id) or re.fullmatch(
-        r"CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9]", mod_id, re.I
+    if not re.fullmatch(r"[A-Z][A-Za-z0-9]{0,63}", manifest["id"]) or re.fullmatch(
+        r"CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9]", manifest["id"], re.I
     ):
         raise ValueError("id 需要以大写英文字母开头，仅含英文字母和数字，且为有效的 Windows 目录名")
     if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+(?:-[A-Za-z0-9.-]+)?", manifest["version"]):
         raise ValueError("version 应为 1.0.0 或 1.0.0-rc.1 等格式")
 
 
-def entrypoint(manifest: dict) -> str:
-    metadata = json.dumps({key: manifest[key] for key in ("id", "version")})
-    lines = [
-        'import { start } from "./runtime/app.js";',
-        'import mod from "./src/mod.js";',
-    ]
-    ui = ""
-    if manifest["ui"]:
-        lines += [
-            'import { createMenu } from "./runtime/menu.js";',
-            'import { createHud } from "./runtime/hud.js";',
-        ]
-        ui = ", { createMenu, createHud }"
-    return "\n".join([*lines, "", f"start({metadata}, mod{ui});", ""])
+def store(package, name, data):
+    info = ZipInfo(name)
+    info.create_system = 3
+    info.external_attr = 0o100644 << 16
+    package.writestr(info, data, compress_type=ZIP_DEFLATED)
 
 
-def sources(root: Path, ui: bool):
-    for name in RUNTIME + (UI if ui else ()):
-        yield root / "runtime" / name
-    source = root / "src"
-    if source.is_symlink():
-        raise ValueError("src 需要是项目内的普通目录")
-    if not (source / "mod.js").is_file():
-        raise FileNotFoundError("缺少 src/mod.js")
-    for path in sorted(source.rglob("*.js")):
-        relative = path.relative_to(source)
-        if any(part.startswith(".") or part == "node_modules" for part in relative.parts):
-            continue
-        if not path.is_file() or path.is_symlink() or not path.resolve().is_relative_to(source.resolve()):
-            raise ValueError(f"脚本必须是项目内的普通文件：{relative}")
-        yield path
+def package_blueprint(root, mod_id, archive):
+    from tools.blueprint import compile_entries, verify_package
+
+    pak = archive.with_name(f"{mod_id}_P.pak")
+    repak, studio = find_tool("repak"), find_tool(STUDIO)
+    entries = compile_entries(root, mod_id, pak, repak, studio)
+    with ZipFile(archive, "w") as package:
+        store(package, pak.name, pak.read_bytes())
+    verify_package(archive, pak, mod_id, entries, repak, studio)
+
+
+def package_js(root, manifest, archive):
+    from tools.javascript import entrypoint, sources
+
+    with ZipFile(archive, "w") as package:
+        store(package, "js/main.js", entrypoint(manifest))
+        for path in sources(root, manifest["ui"]):
+            store(package, "js/" + path.relative_to(root).as_posix(), path.read_text(encoding="utf-8"))
+        if manifest["ui"]:
+            from tools.bridge import build_bridge
+
+            pak = archive.with_name(f"{manifest['id']}_P.pak")
+            build_bridge(manifest, pak, repak=find_tool("repak"), studio=find_tool(STUDIO))
+            store(package, pak.name, pak.read_bytes())
 
 
 def build(root: Path = ROOT) -> Path:
     manifest = json.loads((root / "mod.json").read_text(encoding="utf-8"))
     validate(manifest)
-    mod_id = manifest["id"]
-    target = root / "dist" / f"{mod_id}-{manifest['version']}.zip"
+    target = root / "dist" / f"{manifest['id']}-{manifest['version']}.zip"
     target.parent.mkdir(exist_ok=True)
-
     with TemporaryDirectory(dir=target.parent) as temp:
         archive = Path(temp) / target.name
-        with ZipFile(archive, "w") as package:
-
-            def store(name, data):
-                # Stable timestamps and file permissions keep successive builds comparable.
-                info = ZipInfo(name)
-                info.create_system = 3
-                info.external_attr = 0o100644 << 16
-                package.writestr(info, data, compress_type=ZIP_DEFLATED)
-
-            store("js/main.js", entrypoint(manifest))
-            for path in sources(root, manifest["ui"]):
-                store("js/" + path.relative_to(root).as_posix(), path.read_text(encoding="utf-8"))
-            if manifest["ui"]:
-                pak = Path(temp) / f"{mod_id}_P.pak"
-                build_bridge(manifest, pak, repak=find_tool("repak"), studio=find_tool("UAssetStudio.Cli"))
-                store(pak.name, pak.read_bytes())
+        if manifest.get("type") == "blueprint":
+            package_blueprint(root, manifest["id"], archive)
+        else:
+            package_js(root, manifest, archive)
         archive.replace(target)
     return target
 

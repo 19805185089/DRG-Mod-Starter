@@ -26,8 +26,8 @@ python3 tools/ue.py verify dist/extracted/FSD/Content/Example/InitCave.uasset di
 
 - `analyze` 导出 JSON、KMS 脚本、元数据和控制流文件。保留资产旁边原有的同名 `.uexp`、`.ubulk`。
 - `verify` 执行上游反编译和回编译校验。如需确认二进制完全一致，另比对 `.new.uasset` 和 `.new.uexp` 与对应原件的 SHA-256。
-- 蓝图默认按 DRG 使用的 UE 4.27 解析。UE5 可显式传入 `--ue-version VER_UE5_6 --mappings /path/to/game.usmap`。映射需与具体游戏构建匹配，模板的 Mod Hub 桥接仍面向 DRG。
-- `repak pack` 使用所安装版本的默认参数。0.2.3 默认 V8B、挂载点 `../../../`。需要不同 PAK 版本或压缩方式时直接调用 `repak pack --help`。首次使用 Oodle 时上游可能联网下载动态库。
+- 蓝图默认按 DRG 使用的 UE 4.27 解析。UE5 可显式传入 `--ue-version VER_UE5_6 --mappings /path/to/game.usmap`。映射需与游戏构建匹配。
+- `tools/ue.py pack` 使用单线程写入，格式沿用 repak 默认值。0.2.3 默认 V8B、挂载点 `../../../`。需要不同 PAK 版本或压缩方式时直接调用 `repak pack --help`。首次使用 Oodle 时上游可能联网下载动态库。
 
 ## 在 Apple Silicon 从源码构建
 

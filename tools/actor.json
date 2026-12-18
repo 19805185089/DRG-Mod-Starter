@@ -1,0 +1,328 @@
+{
+  "Imports": [
+    {
+      "$type": "UAssetAPI.Import, UAssetAPI",
+      "ObjectName": "/Script/Engine",
+      "OuterIndex": 0,
+      "ClassPackage": "/Script/CoreUObject",
+      "ClassName": "Package",
+      "bImportOptional": false
+    },
+    {
+      "$type": "UAssetAPI.Import, UAssetAPI",
+      "ObjectName": "Actor",
+      "OuterIndex": -1,
+      "ClassPackage": "/Script/CoreUObject",
+      "ClassName": "Class",
+      "bImportOptional": false
+    },
+    {
+      "$type": "UAssetAPI.Import, UAssetAPI",
+      "ObjectName": "BlueprintGeneratedClass",
+      "OuterIndex": -1,
+      "ClassPackage": "/Script/CoreUObject",
+      "ClassName": "Class",
+      "bImportOptional": false
+    },
+    {
+      "$type": "UAssetAPI.Import, UAssetAPI",
+      "ObjectName": "/Script/CoreUObject",
+      "OuterIndex": 0,
+      "ClassPackage": "/Script/CoreUObject",
+      "ClassName": "Package",
+      "bImportOptional": false
+    },
+    {
+      "$type": "UAssetAPI.Import, UAssetAPI",
+      "ObjectName": "Function",
+      "OuterIndex": -4,
+      "ClassPackage": "/Script/CoreUObject",
+      "ClassName": "Class",
+      "bImportOptional": false
+    },
+    {
+      "$type": "UAssetAPI.Import, UAssetAPI",
+      "ObjectName": "Default__Actor",
+      "OuterIndex": -1,
+      "ClassPackage": "/Script/Engine",
+      "ClassName": "Actor",
+      "bImportOptional": false
+    },
+    {
+      "$type": "UAssetAPI.Import, UAssetAPI",
+      "ObjectName": "Default__BlueprintGeneratedClass",
+      "OuterIndex": -1,
+      "ClassPackage": "/Script/Engine",
+      "ClassName": "BlueprintGeneratedClass",
+      "bImportOptional": false
+    },
+    {
+      "$type": "UAssetAPI.Import, UAssetAPI",
+      "ObjectName": "Default__Function",
+      "OuterIndex": -4,
+      "ClassPackage": "/Script/CoreUObject",
+      "ClassName": "Function",
+      "bImportOptional": false
+    },
+    {
+      "$type": "UAssetAPI.Import, UAssetAPI",
+      "ObjectName": "Object",
+      "OuterIndex": -4,
+      "ClassPackage": "/Script/CoreUObject",
+      "ClassName": "Class",
+      "bImportOptional": false
+    },
+    {
+      "$type": "UAssetAPI.Import, UAssetAPI",
+      "ObjectName": "Default__KismetSystemLibrary",
+      "OuterIndex": -1,
+      "ClassPackage": "/Script/Engine",
+      "ClassName": "KismetSystemLibrary",
+      "bImportOptional": false
+    },
+    {
+      "$type": "UAssetAPI.Import, UAssetAPI",
+      "ObjectName": "KismetSystemLibrary",
+      "OuterIndex": -1,
+      "ClassPackage": "/Script/CoreUObject",
+      "ClassName": "Class",
+      "bImportOptional": false
+    },
+    {
+      "$type": "UAssetAPI.Import, UAssetAPI",
+      "ObjectName": "IsDedicatedServer",
+      "OuterIndex": -11,
+      "ClassPackage": "/Script/CoreUObject",
+      "ClassName": "Function",
+      "bImportOptional": false
+    },
+    {
+      "$type": "UAssetAPI.Import, UAssetAPI",
+      "ObjectName": "ReceiveBeginPlay",
+      "OuterIndex": -2,
+      "ClassPackage": "/Script/CoreUObject",
+      "ClassName": "Function",
+      "bImportOptional": false
+    },
+    {
+      "$type": "UAssetAPI.Import, UAssetAPI",
+      "ObjectName": "ReceiveEndPlay",
+      "OuterIndex": -2,
+      "ClassPackage": "/Script/CoreUObject",
+      "ClassName": "Function",
+      "bImportOptional": false
+    },
+    {
+      "$type": "UAssetAPI.Import, UAssetAPI",
+      "ObjectName": "EEndPlayReason",
+      "OuterIndex": -1,
+      "ClassPackage": "/Script/CoreUObject",
+      "ClassName": "Enum",
+      "bImportOptional": false
+    }
+  ],
+  "Exports": [
+    {
+      "$type": "UAssetAPI.ExportTypes.ClassExport, UAssetAPI",
+      "ObjectName": "{{class}}",
+      "ClassIndex": -3,
+      "OuterIndex": 0,
+      "SuperIndex": -2,
+      "TemplateIndex": -7,
+      "Data": [],
+      "ObjectFlags": "RF_Public, RF_Transactional",
+      "PackageFlags": "PKG_None",
+      "SerializationBeforeSerializationDependencies": [],
+      "CreateBeforeSerializationDependencies": [3, 4, -3, -5, -9, -11],
+      "SerializationBeforeCreateDependencies": [-3, -7],
+      "CreateBeforeCreateDependencies": [-2],
+      "Extras": "",
+      "SuperStruct": -2,
+      "Field": {
+        "$type": "UAssetAPI.FieldTypes.UField, UAssetAPI"
+      },
+      "Children": [4, 3],
+      "LoadedProperties": [
+        {
+          "$type": "UAssetAPI.FieldTypes.FBoolProperty, UAssetAPI",
+          "ArrayDim": "TArray",
+          "ElementSize": 1,
+          "PropertyFlags": "CPF_Transient",
+          "RepIndex": 0,
+          "RepNotifyFunc": "None",
+          "BlueprintReplicationCondition": "COND_None",
+          "SerializedType": "BoolProperty",
+          "Name": "Active",
+          "Flags": "RF_Public",
+          "FieldSize": 1,
+          "ByteOffset": 0,
+          "ByteMask": 1,
+          "FieldMask": 255,
+          "NativeBool": true,
+          "Value": false
+        }
+      ],
+      "FuncMap": [
+        [
+          "ReceiveBeginPlay",
+          3
+        ],
+        [
+          "ReceiveEndPlay",
+          4
+        ]
+      ],
+      "ClassFlags": "CLASS_Parsed, CLASS_ReplicationDataIsSetUp, CLASS_CompiledFromBlueprint",
+      "ClassWithin": -9,
+      "ClassConfigName": "Engine",
+      "Interfaces": [],
+      "ClassGeneratedBy": 0,
+      "bCooked": true,
+      "ClassDefaultObject": 2,
+      "ScriptBytecode": [],
+      "bIsAsset": true
+    },
+    {
+      "$type": "UAssetAPI.ExportTypes.NormalExport, UAssetAPI",
+      "ObjectName": "{{default}}",
+      "ClassIndex": 1,
+      "OuterIndex": 0,
+      "SuperIndex": 0,
+      "TemplateIndex": -6,
+      "Data": [],
+      "ObjectFlags": "RF_Public, RF_ClassDefaultObject, RF_ArchetypeObject",
+      "PackageFlags": "PKG_None",
+      "SerializationBeforeSerializationDependencies": [],
+      "CreateBeforeSerializationDependencies": [],
+      "SerializationBeforeCreateDependencies": [1, -6],
+      "CreateBeforeCreateDependencies": [],
+      "Extras": ""
+    },
+    {
+      "$type": "UAssetAPI.ExportTypes.FunctionExport, UAssetAPI",
+      "ObjectName": "ReceiveBeginPlay",
+      "ClassIndex": -5,
+      "OuterIndex": 1,
+      "SuperIndex": -13,
+      "TemplateIndex": -8,
+      "Data": [],
+      "ObjectFlags": "RF_Public",
+      "PackageFlags": "PKG_None",
+      "SerializationBeforeSerializationDependencies": [-13],
+      "CreateBeforeSerializationDependencies": [-2, -3, -5, -6, -7, -8, -9, -10, -11, -12, -14, -15],
+      "SerializationBeforeCreateDependencies": [],
+      "CreateBeforeCreateDependencies": [1, -13],
+      "Extras": "AAAAAAAAAAA=",
+      "SuperStruct": -13,
+      "Field": {
+        "$type": "UAssetAPI.FieldTypes.UField, UAssetAPI"
+      },
+      "Children": [],
+      "LoadedProperties": [],
+      "FunctionFlags": "FUNC_Event, FUNC_Protected, FUNC_BlueprintEvent",
+      "ScriptBytecode": [
+        {
+          "$type": "UAssetAPI.Kismet.Bytecode.Expressions.EX_Return, UAssetAPI",
+          "ReturnExpression": {
+            "$type": "UAssetAPI.Kismet.Bytecode.Expressions.EX_Nothing, UAssetAPI"
+          }
+        },
+        {
+          "$type": "UAssetAPI.Kismet.Bytecode.Expressions.EX_EndOfScript, UAssetAPI"
+        }
+      ]
+    },
+    {
+      "$type": "UAssetAPI.ExportTypes.FunctionExport, UAssetAPI",
+      "ObjectName": "ReceiveEndPlay",
+      "ClassIndex": -5,
+      "OuterIndex": 1,
+      "SuperIndex": -14,
+      "TemplateIndex": -8,
+      "Data": [],
+      "ObjectFlags": "RF_Public",
+      "PackageFlags": "PKG_None",
+      "SerializationBeforeSerializationDependencies": [-14],
+      "CreateBeforeSerializationDependencies": [-2, -3, -5, -6, -7, -8, -9, -10, -11, -12, -13, -15],
+      "SerializationBeforeCreateDependencies": [],
+      "CreateBeforeCreateDependencies": [1, -14],
+      "Extras": "AAAAAAAAAAA=",
+      "SuperStruct": -14,
+      "Field": {
+        "$type": "UAssetAPI.FieldTypes.UField, UAssetAPI"
+      },
+      "Children": [],
+      "LoadedProperties": [
+        {
+          "$type": "UAssetAPI.FieldTypes.FByteProperty, UAssetAPI",
+          "ArrayDim": "TArray",
+          "ElementSize": 1,
+          "PropertyFlags": "CPF_Parm",
+          "RepIndex": 0,
+          "RepNotifyFunc": "None",
+          "BlueprintReplicationCondition": "COND_None",
+          "SerializedType": "ByteProperty",
+          "Name": "EndPlayReason",
+          "Flags": "RF_Public",
+          "Enum": -15
+        }
+      ],
+      "FunctionFlags": "FUNC_Event, FUNC_Protected, FUNC_BlueprintEvent",
+      "ScriptBytecode": [
+        {
+          "$type": "UAssetAPI.Kismet.Bytecode.Expressions.EX_Return, UAssetAPI",
+          "ReturnExpression": {
+            "$type": "UAssetAPI.Kismet.Bytecode.Expressions.EX_Nothing, UAssetAPI"
+          }
+        },
+        {
+          "$type": "UAssetAPI.Kismet.Bytecode.Expressions.EX_EndOfScript, UAssetAPI"
+        }
+      ]
+    }
+  ],
+  "NameMap": [
+    "{{package}}",
+    "None",
+    "Engine",
+    "Class",
+    "Function",
+    "Package",
+    "BoolProperty",
+    "/Script/Engine",
+    "/Script/CoreUObject",
+    "Actor",
+    "BlueprintGeneratedClass",
+    "Default__Actor",
+    "Default__BlueprintGeneratedClass",
+    "Default__Function",
+    "Object",
+    "Default__KismetSystemLibrary",
+    "KismetSystemLibrary",
+    "IsDedicatedServer",
+    "ReceiveBeginPlay",
+    "ReceiveEndPlay",
+    "EEndPlayReason",
+    "Enum",
+    "{{class}}",
+    "Active",
+    "{{default}}",
+    "ByteProperty",
+    "EndPlayReason"
+  ],
+  "NamesReferencedFromExportDataCount": 27,
+  "PackageFlags": "PKG_FilterEditorOnly",
+  "DependsMap": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "Generations": [
+    {
+      "$type": "UAssetAPI.FGenerationInfo, UAssetAPI",
+      "ExportCount": 4,
+      "NameCount": 27
+    }
+  ]
+}

@@ -1,4 +1,4 @@
 interface:
   display_name: "DRG Mod 开发"
-  short_description: "创建和维护深岩银河 MintCat 脚本模组，验证菜单、HUD 与蓝图打包"
-  default_prompt: "使用 $drg-mod-dev 为深岩银河创建一个可直接导入 MintCat 的模组。"
+  short_description: "创建与排查深岩银河蓝图 Mod、资产替换包和 UE4SS 脚本，验证 MintCat 安装包"
+  default_prompt: "使用 $drg-mod-dev 创建深岩银河 Mod，优先使用蓝图，打包后回读验证。"

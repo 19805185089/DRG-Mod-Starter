@@ -1,8 +1,5 @@
 {
-  "id": "LocalClock",
-  "name": "Local Clock",
-  "author": "Example",
+  "id": "RigSample",
   "version": "1.0.0",
-  "ui": true,
-  "pageTitle": "Clock settings"
+  "type": "blueprint"
 }

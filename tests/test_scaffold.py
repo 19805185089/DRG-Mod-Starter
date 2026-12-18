@@ -89,10 +89,10 @@ class ScaffoldTests(unittest.TestCase):
         alias = self.work / "alias"
         alias.symlink_to(nested, target_is_directory=True)
         template = self.work / "template"
-        create(template, MOD)
+        create(template, dict(MOD, ui=False))
         (template / ".bin").mkdir()
         with patch("new.ROOT", template):
-            create(alias / MOD["id"], MOD, link_tools=True)
+            create(alias / MOD["id"], dict(MOD, ui=False), link_tools=True)
         self.assertTrue((nested / MOD["id"] / ".bin").samefile(template / ".bin"))
 
     def test_rejected_input_preserves_last_successful_package(self):

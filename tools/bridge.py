@@ -2,12 +2,12 @@
 
 import hashlib
 import json
-import os
 import re
-import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from uuid import UUID
+
+from tools.ue import run_tool
 
 TEMPLATES = Path(__file__).resolve().parents[1] / "bridge"
 ASSETS = {
@@ -57,23 +57,14 @@ def build_bridge(manifest: dict, output: Path, *, repak: str, studio: str) -> No
         content = root / "stage" / "FSD" / "Content" / mod_id
         content.mkdir(parents=True)
 
-        def run(*args, env=None):
-            result = subprocess.run(args, cwd=root, capture_output=True, env=env)
-            if result.returncode:
-                detail = (result.stderr or result.stdout).decode(errors="replace").strip()
-                raise RuntimeError(f"{Path(args[0]).name} {args[1]} failed: {detail}")
-            return result.stdout.decode("utf-8", errors="replace")
-
         for asset in ASSETS:
             source = root / f"{asset}.json"
             source.write_text(json.dumps(render_asset(manifest, asset), ensure_ascii=False), encoding="utf-8")
-            run(studio, "json", source, "--ue-version", "VER_UE4_27", "--out", content / f"{asset}.uasset")
+            run_tool(root, studio, "json", source, "--ue-version", "VER_UE4_27", "--out", content / f"{asset}.uasset")
 
         pak = root / "bridge.pak"
-        # repak writes entries in worker completion order. A single worker preserves sorted paths.
-        env = dict(os.environ, RAYON_NUM_THREADS="1")
-        run(repak, "pack", root / "stage", pak, "--version", "V8B", env=env)
+        run_tool(root, repak, "pack", root / "stage", pak, "--version", "V8B")
         expected = {f"FSD/Content/{mod_id}/{asset}.{ext}" for asset in ASSETS for ext in ("uasset", "uexp")}
-        if set(run(repak, "list", pak).splitlines()) != expected:
+        if set(run_tool(root, repak, "list", pak).splitlines()) != expected:
             raise RuntimeError("Unexpected menu bridge PAK contents")
         pak.replace(output)

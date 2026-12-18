@@ -1,0 +1,41 @@
+from "/Script/CoreUObject" import {
+    class Function;
+    Function Default__Function;
+    class Object;
+    class Package;
+    class Class;
+    class Enum;
+    class BoolProperty;
+    class ByteProperty;
+}
+
+from "/Script/Engine" import {
+    class Actor {
+        [UnknownSignature] public void ReceiveBeginPlay();
+        [UnknownSignature] public void ReceiveEndPlay();
+    }
+    class BlueprintGeneratedClass;
+    Actor Default__Actor;
+    class Default__BlueprintGeneratedClass;
+    KismetSystemLibrary Default__KismetSystemLibrary;
+    class KismetSystemLibrary {
+        [UnknownSignature, FinalFunction] public sealed void IsDedicatedServer();
+    }
+    Enum EEndPlayReason;
+}
+
+[Parsed, ReplicationDataIsSetUp, CompiledFromBlueprint]
+class InitCave_C : Actor {
+    [Transient] bool Active;
+    [Event, BlueprintEvent]
+    protected override void ReceiveBeginPlay() {
+        if (Context(Default__KismetSystemLibrary, FinalFunction("IsDedicatedServer", this))) return;
+        this.Active = true;
+    }
+
+    [Event, BlueprintEvent]
+    protected override void ReceiveEndPlay(byte EndPlayReason) {
+        this.Active = false;
+    }
+
+}
