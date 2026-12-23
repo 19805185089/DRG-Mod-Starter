@@ -7,6 +7,7 @@
 | 现象 | 排查与验证 |
 | --- | --- |
 | 能安装，进图没反应 | 核对挂载点 `../../../`、[入口路径和类名](blueprint.md)。矿洞和钻台各测一次。确认入口类的 `FuncMap` 指向实际事件，别把菜单 Actor 当业务入口。 |
+| 加了[武器动作](blueprint.md#武器动作)，还没拿枪就在钻台加载时崩溃 | 对照同一次的 `CrashContext.runtime-xml` 和 `FSD.log`，记录游戏版本、场景和崩溃线程。`FAsyncLoadingThread` 只能定位到异步加载，不能据此断定具体资产或压缩器。先用原版动作作对照，再逐项加回动画及其依赖，每轮只改一项并冷启动。离线回读无法验证引擎加载和解压。 |
 | `validate` 显示 PASSED，反编译却失败 | 用 `.kms.meta` 单独编译时，曾出现 `NullClass` 警告、事件 `ClassIndex=0` 和空 `FuncMap`。保留原始资产对，用 `compile --asset`，再导出 JSON 查索引并运行 `verify`。 |
 | `verify` 报 Context 指针或 Path 不一致 | 把嵌套调用的返回值先存局部变量，再参与表达式。比对 `RValuePointer` 的字段路径与所有者。手写跳转按 Kismet 虚拟机指令大小算偏移，检查目标落在指令开头。 |
 | 文字没变，往返字节不同 | 检查 ASCII 内容是否从 `EX_UnicodeStringConst` 变成了 `EX_StringConst`。对应工具版本见 [Mac 补丁](../tools/mac.patch)。 |

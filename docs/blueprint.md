@@ -15,6 +15,13 @@
 - 在 `ReceiveBeginPlay` 初始化。示例跳过专用服务器，只将临时字段 `Active` 设为真。需要 UI 时另查本地控制器与角色，等它们就绪再创建控件。
 - 在 `ReceiveEndPlay` 停止自己的计时器、解绑委托、移除自己的控件。示例只清除 `Active`。
 
+## 武器动作
+
+1. 优先复用原版动作。按目标版本核对字段归属和可写性。用 `OnItemEquipped` 筛选本地玩家的目标武器，确认动画集是否共享。只改当前实例，切枪或离图时解绑并恢复自己改过的值。
+2. 握持先查 `GetCharacterAnimationSet` 返回的 `FP_Idle`、`FP_Walk`、`FP_Sprint`。满弹检视先查 `GunslingAnimations`，保留缺弹时的正常换弹。分支换弹可监听 `OnTryReloadEvent`，按剩余弹量配对手臂和枪械动作（如 `FP_ReloadAnimation` 与 `WPN_Reload`）。
+3. 新动作放在 Mod 自己的目录。原路径覆盖和蓝图硬引用都可能在装备前加载动画。核对目标骨架，必须用匹配的 UE 4.27 工程按游戏目标平台 Cook，优先用引擎默认骨骼和曲线压缩设置。更换设置要从源动画重新压缩并 Cook，不能只改引用、写死编解码器编号或沿用旧压缩数据。
+4. 从成品回读骨架、Montage 引用、压缩设置和实际编码标识。先单独启用新包，冷启动进钻台看配装，再进矿测持枪、开火、满弹检视、缺弹换弹、切枪、敬礼和返程。记录游戏版本与实测范围。加载失败见[排坑表](troubleshooting.md#构建与加载)。
+
 ## 构建范围
 
 `bridge/ue427.json` 是公共包头。`tools/actor.json` 定义 Actor、默认对象、字段、导入表和两个空事件。`tools/blueprint.py` 先生成基础资产，再用 `compile --asset` 写入 KMS 逻辑。KMS 是 UAssetStudio 的文本格式。
